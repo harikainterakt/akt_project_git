@@ -1,0 +1,35 @@
+<odoo>
+    <record id="view_order_form_inherit_salesperson" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.salesperson</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='user_id']" position="after">
+                <field name="salesperson_email"/>
+                <field name="salesperson_phone"/>
+                <field name="salesperson_designation"/>                
+
+            </xpath>
+            <xpath expr="//field[@name='partner_id']" position="before">              
+                <field name="sale_sequence_number"/>
+            </xpath>
+
+            <xpath expr="//field[@name='payment_term_id']" position="after">
+                <field name="company_description"/>
+            </xpath>
+
+            <xpath expr="//button[@name='action_preview_sale_order']" position="attributes">
+                 <attribute name="attrs">{'invisible': True}</attribute>
+            </xpath>
+
+            <!-- Contcat information -->
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="contact_name"/>
+                <field name="contact_phone"/>
+                <field name="contact_email"/>
+            </xpath>
+
+            
+        </field>
+    </record>
+</odoo>

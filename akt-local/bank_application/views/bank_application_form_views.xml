@@ -1,0 +1,109 @@
+<odoo>
+    <record id="view_bank_application_form" model="ir.ui.view">
+        <field name="name">bank.application.form.form</field>
+        <field name="model">bank.application.form</field>
+        <field name="arch" type="xml">
+             <form string="Bank Application Form">
+            <sheet>
+                <group string="Contact Details" col="4">
+                    <field name="first_name"/>
+                </group>
+
+                <group string=" Contact Address" col="4">
+                    <field name="flat_no"/>
+                    <field name="street1"/>
+                    <field name="street2"/>
+                    <field name="state"/>
+                    <field name="city"/>
+                    <field name="district"/>
+                    <field name="pin"/>
+                    <field name="country"/>
+                </group>
+                    
+              
+
+                <group string="Personal Information" col="4">
+                    <field name="tel_no"/>
+                    <field name="mobile_no"/>
+                    <field name="email"/>
+                    <field name="pan_number"/>
+                    <field name="aadhaar_number"/>
+                    <field name="residence_type"/>
+                    <field name="education"/>
+                </group>
+
+                <group string="Account Operation" col="4">
+                    <field name="account_mode"/>
+                </group>
+
+                <group string="Deposit Information" col="4">
+                    <field name="deposit_type"/>
+                    <field name="deposit_date"/>
+                    <field name="amount"/>
+                    <field name="interest_rate"/>
+                    <field name="period_number"/>
+                    <field name="period_unit"/>
+                </group>
+
+                <group string="Nominee Details" col="4">
+                    <field name="nominee_name"/>
+                    <field name="nominee_relation"/>
+                </group>
+
+                <group string="Upload Document">
+                    <field name="id_proof" filename="id_proof_filename"/>
+                    <field name="live_photo" filename="live_photo_filename" />
+
+                </group>
+            </sheet>
+        </form>
+        </field>
+    </record>
+
+    <record id="view_bank_application_tree_view" model="ir.ui.view">
+        <field name="name">bank.application.form.tree</field>
+        <field name="model">bank.application.form</field>
+        <field name="arch" type="xml">
+            <tree string="Bank Applications Form">
+                <field name="first_name"/>
+                <field name="mobile_no"/>
+                <field name="email"/>
+                <field name="residence_type"/>
+                <field name="education"/>
+                <field name="account_mode"/>
+                <field name="deposit_type"/>
+                <field name="amount"/>
+                <field name="deposit_date"/>
+                <field name="interest_rate"/>
+                <field name="period_number"/>
+                <field name="period_unit"/>
+                <field name="nominee_name"/>
+                <field name="live_photo" filename="live_photo_filename"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_bank_application" model="ir.actions.act_window">
+        <field name="name">Bank Application Form</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">bank.application.form</field>
+        <field name="view_mode">tree,form,search</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+             no records
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_bank_application_root" name="Bank Applications" web_icon="bank_application,static/description/icon.png"/>
+    <menuitem id="menu_bank_application" name="Applications Forms" parent="menu_bank_application_root"/>
+    <menuitem id="menu_bank_application_form" name="Account Opening Form" action="action_bank_application" parent="menu_bank_application"/>
+</odoo>
+
+
+
+
+
+
+
+

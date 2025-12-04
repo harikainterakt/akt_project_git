@@ -1,0 +1,113 @@
+<odoo>
+    <data>
+        <record id="view_order_form_inherit" model="ir.ui.view">
+            <field name="name">sale.order.form.inherit</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+                <!-- ***************** adding approval fields in sale form*************************** -->
+                <xpath expr="//field[@name='validity_date']" position="after">
+                    <field name="approval_level_1" widget="many2one" options="{'no_create': True}" />
+                    <field name="approval_level_2" widget="many2one" options="{'no_create': True}"
+                        attrs="{'invisible': [('state', 'not in', ['sent', 'pwaiting', 'papproved', 'prejected', 'psent', 'sale'])]}"/>
+                </xpath>
+                <!-- ***************** adding invisible  fields in sale form*************************** -->
+                <xpath expr="//sheet" position="before">
+                    <field name="is_approver" invisible="1"/>
+                    <field name="show_approve_button" invisible="1"/>
+                    <field name="show_reject_button" invisible="1"/>
+                    <!-- <field name="show_papprove_button" invisible="1"/>
+                    <field name="show_preject_button" invisible="1"/> -->
+                </xpath>
+                <!-- ****************************add button request for approval********************************** -->
+                <xpath expr="//header/button[@name='action_quotation_send']" position="before">
+                    <button name="button_request_approval" string="Request Approval"
+                                type="object"
+                                class="oe_highlight"
+                                attrs="{'invisible': [('state', '!=', 'draft')]}"/>
+                </xpath>
+                <!-- ****************************add button approval,reject********************************** -->
+
+                <xpath expr="//header" position="inside">
+                    <button name="button_approve" string="Approve" type="object" class="btn-primary"
+                            attrs="{'invisible': [('show_approve_button', '=', False)]}"/>
+                </xpath>
+
+                <xpath expr="//header" position="inside">
+                    <button name="button_reject" string="Reject" type="object" class="btn-danger"
+                            attrs="{'invisible': [('show_reject_button', '=', False)]}"/>
+                </xpath>
+
+                <!-- <xpath expr="//header" position="inside">
+                    <button name="button_approve" string="Approve" type="object" class="btn-primary"
+                            attrs="{'invisible': [('show_approve_button', '=', False),('is_approver', '=', False)]}"/>
+                </xpath>
+                <xpath expr="//header" position="inside">
+                    <button name="button_reject" string="Reject" type="object" class="btn-danger"
+                            attrs="{'invisible': [('show_reject_button', '=', False),('is_approver', '=', False)]}"/>
+                </xpath> -->
+                <!-- ****************************add button request for p-approval********************************** -->
+                <xpath expr="//header/button[@name='action_quotation_send']" position="before">
+                    <button name="button_request_papproval" string="Request Proforma Approval"
+                                type="object"
+                                class="oe_highlight"
+                                attrs="{'invisible': [('state', '!=', 'sent')]}"/>
+                </xpath>
+                <!-- ****************************add button p-approval,p-reject********************************** -->
+                <!-- <xpath expr="//header" position="inside">
+                    <button name="button_papprove" string="P-Approve" type="object" class="btn-primary"
+                            attrs="{'invisible': [('show_papprove_button', '=', False),('is_approver', '=', False)]}"/>
+                </xpath>
+                <xpath expr="//header" position="inside">
+                    <button name="button_preject" string="P-Reject" type="object" class="btn-danger"
+                            attrs="{'invisible': [('show_preject_button', '=', False),('is_approver', '=', False),]}"/>
+                </xpath> -->
+                <!-- ********************************** adding few states in status bar *************************************** --> 
+                <xpath expr="//header/field[@name='state']" position="replace">
+                    <field name="state" widget="statusbar" statusbar_visible="draft,sent,psent,sale"/>
+                </xpath>
+                <!-- ************************** giving restriction to send by email(highlighted-one)******************************* -->
+                <xpath expr="//form/header/button[@name='action_quotation_send']" position="replace">
+                    <button name="action_quotation_send" states="approved" string="Send by Email" type="object" context="{'validate_analytic': True}" class="oe_highlight" data-hotkey="g"/>
+                </xpath>
+                <!-- ************************** giving restriction to send by email(normal-one)******************************* -->
+                <xpath expr="//form/header/button[@name='action_quotation_send' and @states='sent,sale']" position="replace">
+                    <button name="action_quotation_send"
+                            string="Send by Email"
+                            type="object"
+                            data-hotkey="g"
+                            context="{'validate_analytic': True}"
+                            attrs="{'invisible': [('state', 'not in', ['psent','papproved', 'sent','sale'])]}"/>
+                </xpath>
+                <!-- ************************** giving restriction to send by pro-forma button(highlighted-one)******************************* -->
+                <xpath expr="//form/header/button[@name='action_quotation_send' and contains(@context, 'proforma')]" position="replace">
+                    <button name="action_quotation_send"  string="Send PRO-FORMA Invoice" type="object" attrs="{'invisible': [('state', 'not in', ['papproved'])]}"
+                        class="btn-primary" context="{'proforma': True, 'validate_analytic': True}" groups="sale.group_proforma_sales"/>
+                </xpath>
+                <!-- ************************** giving restriction to send by pro-forma button(normal-one)******************************* -->
+                <xpath expr="//form/header/button[@name='action_quotation_send' and contains(@context, 'proforma') and  not(@class='btn-primary')]" position="replace">
+                    <button name="action_quotation_send" type="object" string="Send PRO-FORMA Invoice"
+                        groups="sale.group_proforma_sales"
+                        attrs="{'invisible': [('state', 'not in', ['psent','sale'])]}"
+                        context="{'proforma': True, 'validate_analytic': True}"/>
+                </xpath>
+                <!-- ********************** giving restriction to send by action-confirm button(highlighted-one)******************************* -->
+                <xpath expr="//form/header/button[@name='action_confirm' and (@id)]" position="replace">
+                    <button name="action_confirm" id="action_confirm" data-hotkey="v"
+                        string="Confirm" class="btn-primary" type="object" context="{'validate_analytic': True}"
+                        attrs="{'invisible': [('state', 'not in', ['psent'])]}"/>
+                </xpath>
+                <!-- ********************** giving restriction to send by action-confirm button(normalone)******************************* -->
+                <xpath expr="//form/header/button[@name='action_confirm' and not(@id)]" position="replace">
+                    <button name="action_confirm" data-hotkey="v"
+                        string="Confirm" type="object" context="{'validate_analytic': True}"
+                        attrs="{'invisible': [('state', 'not in', ['sale'])]}"/>
+                </xpath>
+                <!-- ******************** giving restriction to send by action-cancel button(normal-one)******************************* -->
+                <xpath expr="//form/header/button[@name='action_draft']" position="replace">
+                    <button name="action_draft" states="cancel" string="Set to Quotation" type="object" data-hotkey="w"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

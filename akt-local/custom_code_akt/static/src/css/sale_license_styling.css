@@ -1,0 +1,99 @@
+/* Styling of the inherited table */
+
+
+    /* t-head styling */
+
+    .custom_sale_purchase_license_tree table > thead > tr > th:nth-child(1){
+        height: 20px;
+        max-width: 130px !important;
+        width: 130px !important;
+        text-align: center;
+    }
+
+    .custom_sale_purchase_license_tree table > thead > tr > th:nth-child(n+2):nth-child(-n+4){
+        height: 20px;
+        max-width: 180px !important;
+        width: 180px !important;
+        text-align: center;
+    }
+    .custom_sale_purchase_license_tree table > thead > tr > th:nth-child(5){
+        height: 20px;
+        max-width: 150px !important;
+        width: 120px !important;
+        text-align: center;
+    }
+    .custom_sale_purchase_license_tree table > thead > tr > th:nth-child(6){
+        height: 20px;
+        max-width: 150px !important;
+        width: 122px !important;
+        text-align: left;
+    }
+
+    .custom_sale_purchase_license_tree table > thead > tr > th:nth-child(7){
+        height: 20px;
+        max-width: 180px !important;
+        width: 120px !important;
+        text-align: center; 
+    }
+    .custom_sale_purchase_license_tree table > thead > tr > th:nth-child(8){
+        height: 20px;
+        max-width: 150px !important;
+        width: 150px !important;
+        padding-right: 30px;
+    }
+    
+    .custom_sale_purchase_license_tree table > thead > tr > th:nth-child(9){
+        height: 20px;
+        max-width: 140px !important;
+        width: 140px !important;
+        padding-right: 50px;
+        text-align: center;
+    }
+    .custom_sale_purchase_license_tree table > thead > tr > th:nth-child(10){
+        height: 20px;
+        max-width: 210px !important;
+        width: 210px !important;
+        padding-right: 30px;
+        text-align: center;
+    }
+    
+    
+    .custom_sale_purchase_license_tree table > thead > tr > th:nth-child(11){
+        height: 20px;
+        max-width: 160px !important;
+        width: 160px !important;
+        text-align: center;
+        padding-right: 30px;  
+    }
+    
+    .custom_sale_purchase_license_tree table > thead > tr > th:nth-child(12){
+        height: 20px;
+        max-width: 200px !important;
+        width: 200px !important;
+        text-align: center;
+        padding-right: 40px;
+    }
+    .custom_sale_purchase_license_tree table > thead > tr > th:nth-child(14){
+        height: 20px;
+        max-width: 80px !important;
+        width: 80px !important;
+        text-align: center;
+        padding-right: 20px;
+    }
+    
+    
+    
+            /* t-body */
+    
+    .custom_sale_purchase_license_tree table > tbody > tr > th:nth-child(n+2):nth-child(-n+3){
+        height: 20px;
+        max-width: 140px !important;
+        width: 140px !important;
+        text-align: center;
+    }
+    .custom_sale_purchase_license_tree table > tbody > tr > td:nth-child(n+4):nth-child(-n+6){
+        text-align: center !important;
+        white-space: nowrap;
+    }
+
+    

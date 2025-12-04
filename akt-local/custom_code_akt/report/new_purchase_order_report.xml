@@ -1,0 +1,248 @@
+<odoo>
+    <data>
+       
+       <template id="report_new_purchase_order">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <div class="page">
+                        <!-- Company Name in Center -->
+                        <div style="border: 2px solid #000;margin: 10px; border-radius: 8px;">
+                            <!-- Company Name in Center -->
+                            <h2 style="text-align: center;">AKT Health Analytics Private Limited</h2>
+                            <hr style="border: none; border-top: 1px solid #000; "/>
+                            <div style="text-align: center;">
+                                <t t-if="doc.my_company_id">
+                                    <p>
+                                        <t t-esc="doc.my_company_id.street"/><br/>
+                                        <t t-if="doc.my_company_id.city">
+                                            <t t-esc="doc.my_company_id.city"/>,
+                                        </t>
+                                        <t t-if="doc.my_company_id.state_id.name">
+                                            <t t-esc="doc.my_company_id.state_id.name"/>
+                                        </t>
+                                        <t t-if="doc.my_company_id.zip">
+                                            <t t-esc="doc.my_company_id.zip"/>
+                                        </t>
+                                    </p>
+                                </t>
+                            </div>
+
+                            <hr style="border: none; border-top: 1px solid #000; "/>
+
+
+                            <!-- Purchase Customer Details on Left -->
+                            <h3 style="text-align: left;"></h3>
+                            <p style="text-align: left;">
+                                <t t-if="doc.purchase_customer.name">
+                                    <t t-esc="doc.purchase_customer.name"/><br/>
+                                </t>
+                                <t t-if="doc.purchase_customer.street">
+                                    <t t-esc="doc.purchase_customer.street"/>,
+                                </t>
+                                <t t-if="doc.purchase_customer.city">
+                                    <t t-esc="doc.purchase_customer.city"/>,
+                                </t>
+                                <t t-if="doc.purchase_customer.state_id.name">
+                                    <t t-esc="doc.purchase_customer.state_id.name"/>
+                                </t>
+                                <t t-if="doc.purchase_customer.zip">
+                                    - <t t-esc="doc.purchase_customer.zip"/><br/>
+                                </t>
+                                <t t-if="doc.purchase_customer.phone">
+                                    <strong>Phone:</strong><t t-esc="doc.purchase_customer.phone"/><br/>
+                                </t>
+                                <t t-if="doc.purchase_customer.email">
+                                    <strong>Email:</strong> <t t-esc="doc.purchase_customer.email"/>
+                                </t>
+                            </p>
+                            <hr style="border: none; border-top: 1px solid #000;"/>
+
+                            <!-- Purchase Order Heading -->
+                            <h3 style="text-align: center;">Purchase Order</h3>
+                            <hr style="border: none; border-top: 1px solid #000;"/>
+                            
+                            <!-- First Row: Vendor Name and PO Number -->
+                            <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                                <!-- Vendor Name on the Left -->
+                                <div style="text-align: left; flex: 1;">
+                                    <t t-if="doc.partner_id.name">
+                                        <t t-esc="doc.partner_id.name"/>
+                                    </t>
+
+                                </div>
+                                <!-- PO Number on the Right -->
+                                <div style="text-align: right; flex: 1;">
+                                    <t t-if="doc.purchase_sequence_number">
+                                        <strong>PO No:</strong> <t t-esc="doc.purchase_sequence_number"/>
+                                    </t>
+                                </div>
+                            </div>
+                            <!-- Horizontal Line -->
+                            <hr style="border: none; border-top: 1px solid #000; margin: 10px 0;"/>
+
+                            <!-- Second Row: Address and Date -->
+                            <div style="display: flex; justify-content: space-between; width: 100%;">
+                                <!-- Address on the Left -->
+                                <div style="text-align: left;">
+                                    <p>
+                                        <t t-if="doc.partner_id.street">
+                                            <t t-esc="doc.partner_id.street"/>,
+                                        </t>
+                                        <t t-if="doc.partner_id.city">
+                                            <t t-esc="doc.partner_id.city"/>,
+                                        </t>
+                                        <t t-if="doc.partner_id.state_id.name">
+                                            <t t-esc="doc.partner_id.state_id.name"/>
+                                        </t>
+                                        <t t-if="doc.partner_id.zip">
+                                            - <t t-esc="doc.partner_id.zip"/>
+                                        </t><br/>
+                                        <t t-if="doc.partner_id.phone">
+                                            <strong>Phone:</strong> <t t-esc="doc.partner_id.phone"/><br/>
+                                        </t><br/>
+                                        <t t-if="doc.partner_id.email">
+                                            <strong>Email:</strong> <t t-esc="doc.partner_id.email"/>
+                                        </t>
+                                    </p>
+                                </div>
+                                <!-- Date on the Right -->
+                                <div style="text-align: right;">
+                                    <t t-if="doc.po_date">
+                                       <strong> Date:</strong> <t t-esc="doc.po_date"/>
+                                    </t>
+                                </div>
+                            </div>
+                    
+                            <hr style="border: none; border-top: 1px solid #000;"/>
+
+                            <table style="width: 100%; border: 1px solid #000; margin-top:30px; border-collapse: collapse; text-align: left;">
+                                <thead>
+                                    <tr style="background-color: #f2f2f2;">
+                                        <th style="border: 1px solid #000; padding: 8px;">S.No</th>
+                                        <th style="border: 1px solid #000; padding: 8px;">Product Code</th>
+                                        <th style="border: 1px solid #000; padding: 8px;">Product Description</th>
+                                        <th style="border: 1px solid #000; padding: 8px;">Billed Amount</th>
+                                        <th style="border: 1px solid #000; padding: 8px;">Commission %</th>
+                                        <th style="border: 1px solid #000; padding: 8px;">Price Subtotal (<t t-esc="doc.currency_id.symbol"/>)</th>
+                                        <t t-if="any(line.taxes_id for line in doc.order_line)">
+                                            <th style="border: 1px solid #000; padding: 8px;">Tax</th>
+                                        </t>
+                                        
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="enumerate(doc.order_line, start=1)" t-as="line">
+                                        <tr>
+                                            <td style="border: 1px solid #000; padding: 8px;">
+                                                <t t-esc="line[0]"/> <!-- Serial Number -->
+                                            </td>
+                                            <td style="border: 1px solid #000; padding: 8px;">
+                                                <t t-esc="line[1].product_id.default_code"/>
+                                            </td>
+                                            <td style="border: 1px solid #000; padding: 8px;">
+                                                <t t-esc="line[1].product_id.name"/>
+                                            </td>
+                                            <td style="border: 1px solid #000; padding: 8px;">
+                                                <t t-esc="line[1].price_unit"/>
+                                            </td>
+                                            <td style="border: 1px solid #000; padding: 8px;">
+                                                <t t-esc="line[1].commission_percentage"/>
+                                            </td>
+                                            <td style="border: 1px solid #000; padding: 8px;">
+                                                <t t-esc="line[1].price_subtotal"/>
+                                            </td>
+                                         
+                                            <t t-if="any(line.taxes_id for line in doc.order_line)">
+                                                <td style="border: 1px solid #000; padding: 8px;">
+                                                    <t t-if="line[1].taxes_id">
+                                                        <t t-foreach="line[1].taxes_id" t-as="tax">
+                                                            <t t-esc="tax.name"/>
+                                                            <t t-if="loop and not loop.last">, </t>  <!-- Ensure 'loop' exists -->
+                                                        </t>
+                                                    </t>
+                                                    <t t-else="-"></t>
+                                                </td>
+                                            </t>
+                                         
+                                          <!--   <t t-if="any(line.taxes_id for line in doc.order_line)">
+                                                <td style="border: 1px solid #000; padding: 8px;">
+                                                    <t t-if="line[1].taxes_id">
+                                                        <t t-esc="line[1].taxes_id.name"/>
+                                                    </t>
+                                                    <t t-else="True">
+                                                        -
+                                                    </t>
+                                                </td>
+                                            </t> -->
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                            <!-- <hr style="border: none; border-top: 1px solid #000;"/> -->
+                            <div style="text-align: right; margin-top:20px;margin-right:50px; font-weight: bold;">
+                                <t t-if="doc.amount_untaxed">
+                                    <strong>Subtotal:</strong> <t t-esc="sum(line.price_unit for line in doc.order_line)" />
+                                </t>
+                            </div>
+                            <hr style="border: none; border-top: 1px solid #000;" />
+                            <div style="text-align: right; margin-top:20px;margin-right:50px; font-weight: bold;">
+                                <t >
+                                    <strong>Commission Amount:</strong><t t-esc="sum(line.commission_amount for line in doc.order_line)"/>
+                                </t>
+                            </div>
+                            <hr style="border: none; border-top: 1px solid #000;" />
+                            <t t-if="doc.amount_tax">
+                                <div style="text-align: right; margin-top:20px;margin-right:50px; font-weight: bold;">
+                                    <strong>Tax Amount:</strong> <t t-esc="doc.amount_tax" />
+                                </div>
+                            </t>
+                            
+                            <hr style="border: none; border-top: 1px solid #000;" />   
+                            <div style="text-align: right; margin-top:20px; margin-right:50px; font-weight: bold;">
+                                <t t-set="subtotal" t-value="sum(line.price_unit for line in doc.order_line)"/>
+                                <t t-set="commission_total" t-value="sum(line.commission_amount for line in doc.order_line)"/>
+                                <t t-set="tax_total" t-value="doc.amount_tax"/>
+                                <t t-set="total_amount" t-value="subtotal - commission_total + tax_total"/>
+                                <t t-if="total_amount">
+                                    <strong>Total:</strong> <t t-esc="total_amount" />
+                                </t>
+                            </div>
+                            <!-- Horizontal Line -->
+                            <hr style="border: none; border-top: 1px solid #000; margin: 10px 0;" />
+
+                            <!-- Total in Words -->
+                            <div style="text-align: center; margin-top: 10px; margin-bottom:20px; font-weight: bold;">
+                                <t t-if="doc.amount_total">
+                                    <span>Total Invoice Amount:  </span>
+                                    <span><t t-esc="doc.currency_id.amount_to_text(doc.amount_total)" /></span>
+                                </t>
+                            </div>
+                        </div>
+
+                    </div>
+                </t>
+            </t>
+        </template>
+
+
+
+
+
+
+
+        <!-- Action for New Purchase Order Report -->
+        <record id="action_new_purchase_order_report" model="ir.actions.report">
+            <field name="name">New Purchase Order Report</field>
+            <field name="model">purchase.order</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">custom_code_akt.report_new_purchase_order</field>
+            <field name="report_file">custom_code_akt.report_new_purchase_order</field>
+            <field name="print_report_name">
+                (object.state in ('draft', 'sent') and 'Request for Quotation - %s' % (object.partner_id.name) or
+                'Purchase Order - %s' % (object.partner_id.name))
+            </field>
+            <field name="binding_model_id" ref="model_purchase_order"/>
+            <field name="binding_type">report</field>
+        </record>
+    </data>
+</odoo>

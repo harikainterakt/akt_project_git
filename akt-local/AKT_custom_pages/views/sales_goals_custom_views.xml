@@ -1,0 +1,512 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  
+
+<!--****************************** Tree View Sales goals custom************************************************-->
+    <record id="view_sales_goals_tree" model="ir.ui.view">
+        <field name="name">sales.goals.custom.tree</field>
+        <field name="model">sales.goals.custom</field>
+        <field name="arch" type="xml">
+            <tree>
+               
+                <!-- <field name="salesperson_name"/> -->
+                <field name="salesperson"/>
+                <field name="Manger_for_salesperson"/>
+                <field name="target_amount"/>
+                <field name="month"/>
+                <field name="year"/>
+                <field name="achieved_target_of_salesperson" readonly="1"/>
+                <field name="target_achieved_percentage" widget="progressbar"/>
+            </tree>
+        </field>
+    </record>
+
+<!--****************************** Form View Sales goals custom ************************************************-->
+    <record id="view_sales_goals_form" model="ir.ui.view">
+        <field name="name">sales.goals.custom.form</field>
+        <field name="model">sales.goals.custom</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group colspan="2">
+                        <group>
+                            <!-- <field name="salesperson_name" /> -->
+                            <field name="salesperson" placeholder="Select the salesperson here"/>
+                            <field name="company_id_in_sales_goals"/>
+                            <field name="sales_goals_team_name"/>
+                            <field name="month" placeholder="Select the month here"/>
+                            <field name="year" placeholder="Select the year here"/>
+                        </group>
+                        <group>
+                            <field name="Manger_for_salesperson" placeholder="Select the manager here"/>
+                            <field name="target_amount"/>
+                            <field name="achieved_target_of_salesperson"  readonly="1"/>
+                            <field name="target_achieved_percentage" widget="progressbar"/>
+                        </group>
+                    </group>
+
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+<!--******************************Kanban View Sales goals custom ************************************************-->
+   
+    <record id="view_sales_goals_kanban" model="ir.ui.view">
+        <field name="name">sales.goals.custom.kanban</field>
+        <field name="model">sales.goals.custom</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="salesperson"/>
+                <field name="Manger_for_salesperson"/>
+                <field name="target_amount"/>
+                <field name="month"/>
+                <field name="year"/>
+                <field name="achieved_target_of_salesperson"/>
+                <field name="target_achieved_percentage"/>
+                
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_card">
+                            <strong style="color: blue;" t-esc="record.salesperson.value"/>
+
+                            <div><span>Manager: </span> <strong t-esc="record.Manger_for_salesperson.value"/></div>
+                            <div><span>Target: </span> <strong t-esc="record.target_amount.value"/></div>
+                            <div><span>Achieved: </span> <strong t-esc="record.achieved_target_of_salesperson.value"/></div>
+
+                            <!-- Month in a Different Color (Purple) -->
+                            <div><span>Month: </span> <strong style="color: blue;" t-esc="record.month.value"/></div>
+
+                            <div><span>Year: </span> <strong t-esc="record.year.value"/></div>
+                            <div class="progress-container">
+                                <div t-att-class="'progress-bar ' + (
+                                        record.target_achieved_percentage.value &lt; 100 ? 'progress-red' :
+                                        record.target_achieved_percentage.value == 100 ? 'progress-green' :
+                                        'progress-orange'
+                                    )" t-att-style="'width: ' + record.target_achieved_percentage.value + '%'">
+                                </div>
+                            </div>
+                            <span class="percentage-text" t-esc="record.target_achieved_percentage.value"/>%
+                             <!-- Dynamic Progress Bar -->
+                            <!-- <div class="oe_kanban_progressbar" style="margin-top: 10px;">
+                                <progress max="100" t-att-value="record.target_achieved_percentage.value"
+                                    t-att-class="record.target_achieved_percentage.value &lt; 100 ? 'progress-red' :
+                                                record.target_achieved_percentage.value == 100 ? 'progress-green' :
+                                                'progress-orange'"/>
+                                <span class="percentage-text" t-esc="record.target_achieved_percentage.value"/>%
+                            </div> -->
+                        </div>
+
+                        <!-- Styling -->
+                         <!-- <style>
+                            .progress-red::-webkit-progress-value { background-color: #ff4d4d; } 
+                            .progress-green::-webkit-progress-value { background-color: #4CAF50; }
+                            .progress-orange::-webkit-progress-value { background-color: #FFA500; }
+
+                            .progress-red::-moz-progress-bar { background-color: #ff4d4d; }
+                            .progress-green::-moz-progress-bar { background-color: #4CAF50; } 
+                            .progress-orange::-moz-progress-bar { background-color: #FFA500; }
+                        </style>                         -->
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+<!-- ********************************** sales analysis in graph in sales goals custom********************************** -->
+   <record id="view_sales_goals_graph" model="ir.ui.view">
+        <field name="name">sales.goals.custom.graph</field>
+        <field name="model">sales.goals.custom</field>
+        <field name="arch" type="xml">
+            <graph string="Sales Goals Analysis" type="bar" stacked="False">
+                <field name="month" group="1"/> <!-- Group by Month -->
+                <field name="salesperson" group="2"/> <!-- Separate bars for each Salesperson inside Month -->
+                <field name="achieved_target_of_salesperson" type="measure"/> <!-- Achieved Amount -->
+            </graph>
+        </field>
+    </record>
+
+
+
+
+
+<!--************************************** Mentioned Action for Sales Goals custom********************************* -->
+    <record id="action_sales_goal" model="ir.actions.act_window">
+        <field name="name">Sales Goals</field>
+        <field name="res_model">sales.goals.custom</field>
+        <field name="view_mode">tree,form,kanban,graph</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Configure monthly sales goals for your team.
+            </p>
+        </field>
+    </record>
+
+
+<!--*****************************************Sales Goals custom  Menu************************************ -->
+    <menuitem id="menu_sales_goal_config"
+              name="Sales Goals"
+              parent="sale.menu_sale_config"
+              action="action_sales_goal"
+              sequence="10"/>
+
+<!-- *************************************************************************************************************** -->
+<!-- **************************************************************************************************************** -->
+
+
+
+
+
+<!-- *********************creating menu sale target under order menu in sales module******************************* -->
+
+
+<!-- *****************************Tree View sales target akt ************************************** -->
+    <record id="view_sales_target_akt_tree" model="ir.ui.view">
+        <field name="name">sales Target Tree</field>
+        <field name="model">sales.target.akt</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="salesperson"/>
+                <field name="your_target"/>
+                <field name="month"/>
+                <field name="year"/>
+                <field name="achieved_target"/>
+                <field name="achieved_target_percentage" widget="progressbar"/>
+            </tree>
+        </field>
+    </record>
+
+<!-- *****************************Tree View sales target akt ************************************** -->
+    <record id="view_sales_target_akt_form" model="ir.ui.view">
+        <field name="name">sales Target Form</field>
+        <field name="model">sales.target.akt</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group colspan="2">
+                        <group>
+                            <!-- <field name="salesperson_name" /> -->
+                            <field name="salesperson" readonly="1"/>
+                            <field name="month"/>
+                            <field name="year"/>
+                        </group>
+                        <group>
+                            <field name="your_target" />
+                            <field name="achieved_target"/>
+                            <field name="achieved_target_percentage" widget="progressbar"/>
+                            <field name="sales_target_to_be_achieved" 
+                               attrs="{'invisible': [('sales_target_to_be_achieved', '=', 0)]}" />
+
+                            <field name="excess_target_achieved" 
+                               attrs="{'invisible': [('excess_target_achieved', '=', 0)]}" />
+
+                        </group>
+                    </group>                   
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+<!--************************************** Mentioned Action for Sales target akt********************************* -->
+    <record id="action_sales_target" model="ir.actions.act_window">
+        <field name="name">Sales Target </field>
+        <field name="res_model">sales.target.akt</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Configure monthly sales goals for your team.
+            </p>
+        </field>
+    </record>
+
+
+
+
+<!-- ***************************creating Sales target akt  Menu *********************************-->
+    <menuitem id="menu_sales_target"
+              name="Sales Target"
+              parent="sale.sale_order_menu"
+              action="action_sales_target"
+              sequence="10"/>
+<!-- *************************************************************************************************************** -->
+<!-- **************************************************************************************************************** -->
+
+
+<!-- ********* record rules for sales goals custom to sale target akt*************************************** --> -->
+
+    <record id="sales_goal_salesperson_rule" model="ir.rule">
+        <field name="name">Salesperson Can View Only Their Own Sales Goals</field>
+        <field name="model_id" ref="model_sales_goals_custom"/>
+        <field name="domain_force">[('salesperson', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('sales_team.group_sale_salesman'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="sales_goal_manager_rule" model="ir.rule">
+        <field name="name">Sales Managers Can Access All Sales Goals</field>
+        <field name="model_id" ref="model_sales_goals_custom"/>
+        <field name="domain_force">[]</field>
+        <field name="groups" eval="[(4, ref('sales_team.group_sale_manager'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+
+    <record id="sales_target_salesperson_rule" model="ir.rule">
+        <field name="name">Salesperson Can View Only Their Own Sales Target</field>
+        <field name="model_id" ref="model_sales_target_akt"/>
+        <field name="domain_force">[('salesperson', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('sales_team.group_sale_salesman'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="sales_target_manager_rule" model="ir.rule">
+        <field name="name">Sales Managers Can Access All Sales Targets</field>
+        <field name="model_id" ref="model_sales_target_akt"/>
+        <field name="domain_force">[]</field>
+        <field name="groups" eval="[(4, ref('sales_team.group_sale_manager'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+<!-- *************************************************************************************************************** -->
+<!-- **************************************************************************************************************** -->
+
+
+
+<!-- ****************************************** sales goals team xml view********************************************** -->
+
+<!-- *****************************Tree View sales goals team ************************************** -->
+    <record id="view_sales_goals_team_tree" model="ir.ui.view">
+        <field name="name">sales.goals.team.tree</field>
+        <field name="model">sales.goals.team</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="sales_goals_team_name"/>
+                <field name="Manger_for_sales_team"/>
+                <field name="month"/>
+                <field name="year"/>
+                <field name="team_achieved_target_display" readonly="1"/>
+                <field name="team_target_achieved_percentage" 
+                   widget="progressbar"/>
+            </tree>
+        </field>
+    </record>
+
+
+ <!-- *****************************form View sales goals team ************************************** -->
+    <record id="view_sales_goals_team_form" model="ir.ui.view">
+        <field name="name">sales.goals.team.form</field>
+        <field name="model">sales.goals.team</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group colspan="2">
+                        <group>
+                            <field name="company_id_in_sales_goals_team"/>
+                            <field name="month"/>
+                            <field name="year"/>
+                        </group>
+                        <group>
+                            <field name="sales_goals_team_name"/>
+                            <field name="Manger_for_sales_team"/>
+                            <field name="team_target_amount" />
+                            <field name="team_achieved_target_display"/>
+                            <field name="team_target_achieved_percentage" widget="progressbar"/>
+                        </group>
+                    </group>
+
+                   <notebook>
+                        <page string="Sales Team Members">
+                            <!-- Button for adding members -->
+                            <button name="action_open_add_members_wizard" type="object" string="Add Members" class="btn-primary" attrs="{'invisible': True}"/>
+                            <field name="sales_team_members_ids" >
+                                <tree>
+                                    <field name="salesperson"/>
+                                    <field name="month"/>
+                                    <field name="year"/>
+                                    <field name="Manger_for_salesperson"/>
+                                    <field name="target_amount" tracking="True"/>
+                                    <field name="achieved_target"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+
+
+                </sheet>
+
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+
+
+    <record id="view_sales_goals_team_members_form" model="ir.ui.view">
+        <field name="name">sales.goals.team.members.form</field>
+        <field name="model">sales.goals.team.members</field>
+        <field name="arch" type="xml">
+            <form string="Sales Goals Team Members">
+                <sheet>
+                    <group>
+                        <!-- Hide the sales_goals_team_id field in the form -->
+                        <field name="sales_goals_team_id" attrs="{'invisible': True}"/>
+                        <field name="company_id_in_sales_goals_team" attrs="{'invisible':True}"/>
+                        <!-- Other fields that should be displayed -->
+                        <field name="sales_goals_team_name" attrs="{'invisible':True}"/>
+                        <field name="salesperson"/>
+                        <field name="Manger_for_salesperson"/>
+                        <field name="achieved_target" attrs="{'invisible':True}"/>
+                        <field name="month" attrs="{'invisible':True}"/>
+                        <field name="year" attrs="{'invisible':True}"/>
+                        <field name="target_amount" tracking="True"/>
+                    </group>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </sheet>
+
+
+            </form>
+        </field>
+    </record>
+
+<!--************************************** Mentioned Action for Sales goals team********************************* -->
+    <record id="action_sales_goal_team" model="ir.actions.act_window">
+            <field name="name">Sales Goals Team</field>
+            <field name="res_model">sales.goals.team</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Configure monthly sales goals for your team.
+                </p>
+            </field>
+        </record>
+
+<!-- ***************************creating Sales goals team Menu *********************************-->
+    <menuitem id="menu_sales_goal_team_config"
+                  name="Sales Goals Team"
+                  parent="sale.menu_sale_config"
+                  action="action_sales_goal_team"
+                  sequence="10"/>
+
+<!-- ******************************************************************************************************************* -->
+<!-- ****************************************************************************************************************** -->
+
+
+
+
+
+
+<!-- ************************************sales team goals wizard************************************************* -->
+
+   <record id="view_sales_goals_team_members_wizard_form" model="ir.ui.view">
+        <field name="name">sales.goals.team.members.wizard.form</field>
+        <field name="model">sales.goals.team.members.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Add Sales Team Members">
+                <group>
+                    <field name="salesperson"/>
+                    <field name="month" readonly="1"/>
+                    <field name="year" readonly="1"/>
+                    <field name="Manger_for_salesperson"/>
+                    <field name="salesperson_target_amount"/>
+                    <field name="achieved_target" readonly="1"/>
+                </group>
+                <footer>
+                    <button name="action_add_members" type="object" string="Add" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_sales_goals_team_members_wizard" model="ir.actions.act_window">
+        <field name="name">Add Sales Team Members</field>
+        <field name="res_model">sales.goals.team.members.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+<!-- ******************************************** sles goals team kanban************************************************* -->
+
+    <record id="view_sales_goals_team_kanban" model="ir.ui.view">
+        <field name="name">sales.goals.team.kanban</field>
+        <field name="model">sales.goals.team</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click">
+                            <field name="sales_goals_team_name"/>
+                            <div>
+                                <strong>Team Members:</strong>
+                                <t t-foreach="record.sales_team_members_ids" t-as="member">
+                                    <div>
+                                        <span><t t-esc="member.salesperson.name"/></span>
+                                        <span>Achieved: <t t-esc="member.achieved_target"/></span>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+
+
+<!-- ******************************** res.partner(replace) fields in contacts page **************************************** -->
+
+
+    
+   <!--  <record id="view_partner_form_inherit_sales_target" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.sales.target</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Sales Target">
+                    <field name="sales_target_line_ids">
+                        <tree editable="bottom">
+                            <field name="month" readonly="1" />
+                            <field name="year" readonly="1"/>
+                            <field name="target_amount" readonly="1"/>
+                            <field name="achieved_target_of_salesperson"/>
+                            <field name="target_achieved_percentage" readonly="1"/>
+                        </tree>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record> -->
+
+
+
+
+
+<!-- ****************************************************************************************************** -->
+
+
+
+</odoo>
+
+
+

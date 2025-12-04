@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_topic_of_interest,topic.of.interest,model_topic_of_interest,,1,1,1,1
+access_sales_goals_custom,sales.goals.custom,model_sales_goals_custom,,1,1,1,1
+access_sales_goals_team,sales.goals.team,model_sales_goals_team,,1,1,1,1
+access_sales_target_akt,sales.target.akt,model_sales_target_akt,,1,1,1,1
+
+access_sales_goals_team_members_wizard,sales.goals.team.members.wizard,model_sales_goals_team_members_wizard,,1,1,1,1
+access_sales_goals_team_members,sales.goals.team.membes,model_sales_goals_team_members,,1,1,1,1

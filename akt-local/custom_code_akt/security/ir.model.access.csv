@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+
+
+
+licence_partner_tree,licence.partner.tree,model_licence_partner_tree,,1,1,1,1

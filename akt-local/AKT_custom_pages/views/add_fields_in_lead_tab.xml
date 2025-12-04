@@ -1,0 +1,16 @@
+<odoo>
+    <record id="crm_lead_view_inherit_to_add_fields" model="ir.ui.view">
+        <field name="name">crm.lead.view.form</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form/sheet/group/group/field[@name='website']" position="before">
+                <field name="topic_of_interest_wf_lead" placeholder="--None--"/>
+                <field name="service_interest_lead" widget="many2many_tags" placeholder="Choose Here"/>
+                <field name="software_interest_lead" widget="many2many_tags" placeholder="Choose Here"/>
+                <field name="lead_source_lead" placeholder="Lead Source"/>
+
+            </xpath>       
+        </field>
+    </record>
+</odoo>

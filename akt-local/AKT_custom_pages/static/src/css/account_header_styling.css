@@ -1,0 +1,96 @@
+/* Styling of the inherited table */
+
+
+        /* t-head styling */
+
+.custom_account_invoice_line_tree table > thead > tr > th:nth-child(n+2):nth-child(-n+3){
+    height: 20px;
+ 
+    max-width: 140px !important;
+    width: 140px !important;
+    text-align: center;
+}
+
+.custom_account_invoice_line_tree table > thead > tr > th:nth-child(4){
+    height: 20px;
+
+    max-width: 120px !important;
+    width: 120px !important;
+    padding-right: 30px;
+    text-align: center;
+}
+.custom_account_invoice_line_tree table > thead > tr > th:nth-child(n+5):nth-child(-n+7){
+    height: 20px;
+
+    max-width: 170px !important;
+    width: 170px !important;
+    text-align: center; 
+}
+.custom_account_invoice_line_tree table > thead > tr > th:nth-child(8){
+    height: 20px;
+ 
+    max-width: 200px !important;
+    width: 200px !important;
+    padding-right: 30px;
+}
+
+.custom_account_invoice_line_tree table > thead > tr > th:nth-child(9){
+    height: 20px;
+
+    max-width: 150px !important;
+    width: 150px !important;
+    padding-right: 30px;
+    text-align: center;
+}
+.custom_account_invoice_line_tree table > thead > tr > th:nth-child(10){
+    height: 20px;
+
+    max-width: 100px !important;
+    width: 100px !important;
+    padding-right: 30px;
+    text-align: center;
+
+}
+
+
+.custom_account_invoice_line_tree table > thead > tr > th:nth-child(11){
+    height: 20px;
+    max-width: 170px !important;
+    width: 170px !important;
+    text-align: center;
+    padding-right: 30px;
+
+}
+
+.custom_account_invoice_line_tree table > thead > tr > th:nth-child(12){
+    height: 20px;
+    max-width: 200px !important;
+    width: 200px !important;
+    text-align: center;
+    padding-right: 40px;
+
+}
+
+
+
+        /* t-body */
+
+.custom_account_invoice_line_tree table > tbody > tr > th:nth-child(n+2):nth-child(-n+3){
+    height: 20px;
+    max-width: 140px !important;
+    width: 140px !important;
+    text-align: center;
+}
+.custom_account_invoice_line_tree table > tbody > tr > td:nth-child(n+4):nth-child(-n+5){
+    text-align: left !important;
+    white-space: nowrap;
+}
+.custom_account_invoice_line_tree table > tbody > tr > td:nth-child(8){
+    text-align: left !important;
+    white-space: nowrap;
+}
+.custom_account_invoice_line_tree table > tbody > tr > td:nth-child(n+8):nth-child(-n+13){
+    text-align: left !important;
+    white-space: nowrap;
+}
+

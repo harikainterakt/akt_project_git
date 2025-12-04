@@ -1,0 +1,84 @@
+/* Styling of the inherited table */
+
+    /* styling for t-head */
+.custom_order_line_tree table > thead > tr > th:nth-child(n+2):nth-child(-n+3){
+    height: 20px;
+   
+    max-width: 180px !important;
+    width: 180px !important;
+    text-align: center;
+}
+
+.custom_order_line_tree table > thead > tr > th:nth-child(4){
+    height: 20px;
+   
+    max-width: 190px !important;
+    width: 190px !important;
+    padding-right: 30px;
+}
+.custom_order_line_tree table > thead > tr > th:nth-child(n+5):nth-child(-n+7){
+    height: 20px;
+   
+    max-width: 170px !important;
+    width: 170px !important;
+    text-align: center; 
+}
+.custom_order_line_tree table > thead > tr > th:nth-child(8){
+    height: 20px;
+    max-width: 150px !important;
+    width: 122px !important;
+    padding-right: 30px;
+}
+
+.custom_order_line_tree table > thead > tr > th:nth-child(9){
+    height: 20px;
+
+    max-width: 150px !important;
+    width: 120px !important;
+    text-align: center;
+}
+.custom_order_line_tree table > thead > tr > th:nth-child(10){
+    height: 20px;
+  
+    max-width: 120px !important;
+    width: 120px !important;
+    padding-right: 30px;
+
+}
+
+.custom_order_line_tree table > thead > tr > th:nth-child(11){
+    height: 40px;
+    max-width: 50px !important;
+    width: 50px !important;
+    padding-right: 10px;
+
+    white-space: normal;
+    word-wrap: break-word;
+    vertical-align: middle; 
+
+}
+
+.custom_order_line_tree table > thead > tr > th:nth-child(n+12):nth-child(-n+13){
+    height: 20px;
+
+    max-width: 80px !important;
+    width: 80px !important;
+    text-align: center;
+
+}
+
+    /* styling for t-body */
+
+.custom_order_line_tree table > tbody > tr > td:nth-child(4){
+    text-align: center !important;
+
+    white-space: nowrap;
+}
+.custom_order_line_tree table > tbody > tr > td:nth-child(8){
+    text-align: left !important;
+    white-space: nowrap;
+}
+.custom_order_line_tree table > tbody > tr > td:nth-child(n+8):nth-child(-n+13){
+    text-align: center !important;
+    white-space: nowrap;
+}

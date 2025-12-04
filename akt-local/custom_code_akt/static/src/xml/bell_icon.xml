@@ -1,0 +1,7 @@
+<template id="template" xml:space="preserve">
+        <t t-inherit="mail.ActivityMenuView" t-inherit-mode="extension" owl="1">
+            <xpath expr="//a[hasclass('o_ActivityMenuView_dropdownToggle')]/i" position="replace">
+                <i class="fa fa-lg fa-bell" role="img" aria-label="Activities"/>
+            </xpath>
+        </t>
+</template>

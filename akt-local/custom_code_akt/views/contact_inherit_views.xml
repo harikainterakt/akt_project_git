@@ -1,0 +1,40 @@
+<odoo>
+    <data>
+        <!--- Inherit the existing partner form view to add our new field -->
+        <record id="inherited_view_partner_form" model="ir.ui.view">
+            <field name="name">inherited.res.partner.form</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+
+                <!-- Adding Personal Email  -->
+                <xpath expr="//form/sheet/group/group/field[@name='website']" position="before">
+                    <field name="personal" placeholder="Personal Email"/>
+                </xpath>
+
+                <!-- Adding Reports to -->
+                <xpath expr="//form/sheet/group/group/field[@name='function']" position="after">
+                    <field name="department_selection" placeholder="Department" />
+                    <!-- <field name="reports_to" placeholder="Reports To"/>  -->
+                    <field name="email_opt_out"/>               
+                </xpath>
+
+                <!-- Adding the lead button in the contacts module  -->
+                <xpath expr="//div[@name='button_box']//button[@name='action_view_opportunity']" position="after">
+
+                    <!-- Create Lead button placed after Opportunity button -->
+
+                    <button name="action_open_leads" type="object" string="Leads" class="oe_stat_button"
+                        icon="fa-list" context="{'default_partner_id': active_id}">
+                        <field name="lead_count" widget="statinfo"/>
+                    </button>
+                </xpath>
+                
+                <!-- Adding the lead button in the contacts module  -->
+                 <xpath expr="//field[@name='website']" position="after">
+                    <field name="linkedin_url" widget="url" string="LinkedIn Profile"/>
+                </xpath>
+            </field>
+        </record>    
+    </data>
+</odoo>

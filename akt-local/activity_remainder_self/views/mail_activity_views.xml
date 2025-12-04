@@ -1,0 +1,25 @@
+<odoo>
+
+    <record id="view_mail_activity_form_inherit" model="ir.ui.view">
+        <field name="name">mail.activity.form.inherit.reminder</field>
+        <field name="model">mail.activity</field>
+        <field name="inherit_id" ref="mail.mail_activity_view_form_popup"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='summary']" position="after">
+                <field name="reminder_due_date" />
+            </xpath>
+        </field>
+    </record>
+
+    <!-- <record id="view_mail_activity_tree_inherit" model="ir.ui.view">
+        <field name="name">mail.activity.tree.inherit.reminder</field>
+        <field name="model">mail.activity</field>
+        <field name="inherit_id" ref="mail.view_activity_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//tree" position="inside">
+                <field name="reminder_due_date"/>
+            </xpath>
+        </field>
+    </record> -->
+
+</odoo>

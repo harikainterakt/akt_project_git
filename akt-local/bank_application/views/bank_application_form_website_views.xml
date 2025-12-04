@@ -1,0 +1,362 @@
+
+<odoo>
+
+    <record id="bank_application_form_url" model="website.menu">
+        <field name="name">Bank Application Form</field>
+        <field name="url">/bank-application-form</field>
+        <field name="parent_id" ref="website.main_menu"/>
+        <field name="sequence" type="int">80</field>
+    </record>
+
+
+
+
+    <template id="bank_application_template" name="Bank Application Form" >
+        <t t-call="website.layout">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/bank-application-form"><i class="fa fa-home"/></a></li>
+                </ol>
+            </nav>
+            
+            <div class="container mt-5 mb-5">
+                <style>
+                    .section-header {
+                        background-color: #8B4513; /* SaddleBrown */
+                        color: white;
+                        padding: 10px;
+                        border-radius: 4px;
+                        margin-top: 30px;
+                        margin-bottom: 15px;
+                    }
+
+                    .form-section {
+                        margin-bottom: 20px;
+                    }
+
+                    .form-group {
+                        margin-bottom: 15px;
+                    }
+                </style>
+                <h2>Bank Application Form</h2>
+
+                <form action="/bank-application-form/submit" method="post" enctype="multipart/form-data">
+
+                    <!-- Contact Details -->
+                    <h4 class="section-header">Contact Details</h4>
+                    <div class="form-group">
+                        <label>Full Name (CAPITAL LETTERS ONLY)</label>
+                        <input type="text" name="first_name" class="form-control" pattern="[A-Z\s]+" title="Only uppercase letters allowed" required="required"/>
+                    </div>
+                    <h4 class="section-header text-white p-2 mb-3" >Address</h4>
+                    <div class="row">
+                        <!-- Left Column -->
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Flat No</label>
+                                <input type="text" name="flat_no" class="form-control"/>
+                            </div>
+                            <div class="form-group">
+                                <label>Street1</label>
+                                <input type="text" name="street1" class="form-control"/>
+                            </div>
+                            <div class="form-group">
+                                <label>Street2</label>
+                                <input type="text" name="street2" class="form-control"/>
+                            </div>
+                            <div class="form-group">
+                                <label>City</label>
+                                <input type="text" name="city" class="form-control"/>
+                            </div>
+                        </div>
+
+                        <!-- Right Column -->
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>District</label>
+                                <input type="text" name="district" class="form-control"/>
+                            </div>
+                            <div class="form-group">
+                                <label>State</label>
+                                <input type="text" name="state" class="form-control"/>
+                            </div>
+                            <div class="form-group">
+                                <label>PIN</label>
+                                <input type="text" name="pin" class="form-control" pattern="\d{6}" title="Enter 6-digit PIN"/>
+                            </div>
+                            <div class="form-group">
+                                <label>Country</label>
+                                <input type="text" name="country" class="form-control"/>
+                            </div>
+                        </div>
+                    </div>
+    
+                    <div class="form-group">
+                        <label>Tel No</label>
+                        <input type="text" name="tel_no" class="form-control"/>
+                    </div>
+                    <div class="form-group">
+                        <label>Mobile No</label>
+                        <input type="text" name="mobile_no" class="form-control" pattern="\d{10}" title="Enter 10-digit mobile number" required="required"/>
+                    </div>
+                    <div class="form-group">
+                        <label>Email (must have one uppercase &amp; special character)</label>
+                        <input type="email" name="email" id="email" class="form-control" required="required" />
+                        <small id="email_error" style="color:red; font-size:small; display:none;">Email must include at least one uppercase letter and one special character</small>
+                    </div>
+                    <div class="form-group">
+                        <label>Aadhar Number</label>
+                        <input type="number" name="aadhaar_number" id="aadhaar_number" class="form-control" required="required" pattern="\d{12}" title="Enter a valid 12-digit Aadhaar number"/>
+                        <small id="aadhaar_error" style="color:red; font-size:small; display:none;">Invalid Aadhaar number</small>
+                    </div>
+                    <div class="form-group">
+                        <label>PAN Number</label>
+                        <input type="text" name="pan_number" id="pan_number" class="form-control" required="required"/>
+                        <small id="pan_error" style="color:red; font-size:small; display:none;">Invalid PAN format (e.g., ABCDE1234F)</small>
+                    </div>
+
+                    <!-- Personal Info -->
+                    <h4 class="section-header">Personal Information</h4>
+                    <div class="form-group">
+                        <label>Your Residence</label>
+                        <select name="residence_type" class="form-control" required="required">
+                            <option value="">Select</option>
+                            <option value="rented">Rented</option>
+                            <option value="self">Self-Owned</option>
+                            <option value="family">Family Owned</option>
+                            <option value="company">Company Provided</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Education</label>
+                        <select name="education" class="form-control" required="required">
+                            <option value="">Select</option>
+                            <option value="doctor">Doctor</option>
+                            <option value="architect">Architect</option>
+                            <option value="engineer">Engineer</option>
+                        </select>
+                    </div>
+
+                    <!-- Account Operation -->
+                    <h4 class="section-header">Account Operation / Mode of Operation</h4>
+                    <div class="form-group">
+                        <label>Select Your mode of Operation</label>
+                        <select name="account_mode" class="form-control" required="required">
+                            <option value="">Select</option>
+                            <option value="single">Single</option>
+                            <option value="jointly">Jointly</option>
+                            <option value="either">Either Or Survivor</option>
+                            <option value="anyone">Anyone Or Survivor</option>
+                            <option value="former">Former Or Survivor</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <!-- Deposit Details -->
+                    <h4 class="section-header">Deposit Details</h4>
+                    <div class="form-group">
+                        <label>Nature of Deposit</label>
+                        <select name="deposit_type" id="deposit_type" class="form-control" required="required">
+                            <option value="">Select</option>
+                            <option value="savings">Savings</option>
+                            <option value="current">Current</option>
+                            <option value="fixed">Fixed Deposit</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Deposit Date</label>
+                        <input type="date" name="deposit_date" class="form-control" required="required"/>
+                    </div>
+                    <div class="form-group">
+                        <label>Amount</label>
+                        <input type="number" name="amount" class="form-control" required="required"/>
+                    </div>
+                    <div class="form-group">
+                        <label>Rate of Interest </label>
+                        <input type="text" name="interest_rate" id="interest_rate" class="form-control" readonly="readonly" required="required"/>
+                        <!-- <t t-if="field_errors and field_errors.get('interest_rate')">
+                          <div style="color:red; font-size:small;"><t t-esc="field_errors.get('interest_rate')"/></div>
+                        </t> -->
+                    </div>
+                   <div class="form-group col-md-6">
+                        <label>Period Unit</label>
+                        <select name="period_unit" id="period_unit" class="form-control" required="required">
+                            <option value="">Select Unit</option>
+                            <option value="months">Months</option>
+                            <option value="years">Years</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group col-md-6">
+                        <label>Period (Number)</label>
+                        <input type="number" name="period_number" id="period_number" class="form-control" required="required" />
+                        <small id="period_warning" style="color: red; display: none;">Minimum 6 months required</small>
+                    </div>
+
+                    <!-- Nominee -->
+                    <h4 class="section-header">Nominee Details</h4>
+                    <div class="form-group">
+                        <label>Nominee Name</label>
+                        <input type="text" name="nominee_name" class="form-control"/>
+                    </div>
+                    <div class="form-group">
+                        <label>Relation with Nominee</label>
+                        <input type="text" name="nominee_relation" class="form-control"/>
+                    </div>
+
+                    <!-- Upload -->
+                    <h4 class="section-header">Upload ID Proof</h4>
+                    <div class="form-group">
+                        <label>Upload PAN/Aadhaar</label>
+                        <input type="file" name="id_proof" class="form-control" accept=".png,.jpg,.jpeg,.pdf"/>
+                    </div>
+                  <!--   <div class="form-group">
+                        <label for="live_photo">Live Photo (Captured)</label>
+                        <input type="file" name="live_photo" accept="image/*" capture="user" class="form-control" required="required"/>
+                    </div> -->
+                    <div class="form-group">
+                        <label>Live Photo Capture</label>
+                        <video id="video" width="320" height="240" autoplay="autoplay"></video>
+                        <button type="button" id="snap" class="btn btn-primary">Capture Photo</button>
+                        <canvas id="canvas" width="320" height="240" style="display: none;"></canvas>
+                        <input type="hidden" name="live_photo" id="live_photo"/>
+                    </div>
+
+
+                    <div class="form-check mt-3 mb-3">
+                        <input type="checkbox" name="terms_accepted" class="form-check-input" required="required"/>
+                        <label class="form-check-label">I accept the Terms and Conditions</label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Submit</button>
+
+              
+                     <script>
+                        const periodUnit = document.getElementById('period_unit');
+                        const periodNumber = document.getElementById('period_number');
+                        const warning = document.getElementById('period_warning');
+
+                        function validatePeriod() {
+                            const unit = periodUnit.value;
+                            const value = parseInt(periodNumber.value || 0);
+
+                            if (unit === 'months' &amp;&amp; value > 0 &amp;&amp; value &lt; 6) {
+                                warning.style.display = 'block';
+                                periodNumber.setCustomValidity("Minimum 6 months required");
+                            } else {
+                                warning.style.display = 'none';
+                                periodNumber.setCustomValidity(""); // valid
+                            }
+                        }
+
+                        periodUnit.addEventListener('change', validatePeriod);
+                        periodNumber.addEventListener('input', validatePeriod);
+                    </script>
+                    <script>
+                        document.addEventListener("DOMContentLoaded", function () {
+                            const depositTypeInput = document.getElementById("deposit_type");
+                            const interestRateInput = document.getElementById("interest_rate");
+
+                            depositTypeInput.addEventListener("change", function () {
+                                const type = this.value;
+                                let rate = "";
+
+                                if (type === "savings") {
+                                    rate = "7.0";
+                                } else if (type === "current") {
+                                    rate = "0.2";
+                                } else if (type === "fixed") {
+                                    rate = "8.0";
+                                }
+
+                                interestRateInput.value = rate;
+                            });
+                        });
+                    </script>
+                    <script>
+                        // Start camera
+                        const video = document.getElementById('video');
+                        navigator.mediaDevices.getUserMedia({ video: true }).then(stream => {
+                            video.srcObject = stream;
+                        });
+
+                        // Capture photo
+                        const canvas = document.getElementById('canvas');
+                        const snap = document.getElementById('snap');
+                        const livePhotoInput = document.getElementById('live_photo');
+
+                        snap.addEventListener('click', () => {
+                            const context = canvas.getContext('2d');
+                            context.drawImage(video, 0, 0, 320, 240);
+                            const imageData = canvas.toDataURL('image/png'); // base64 encoded
+                            livePhotoInput.value = imageData; // set to hidden input
+                            alert("Photo captured successfully!");
+                        });
+                    </script>
+                    <script>
+                        document.getElementById('aadhaar_number').addEventListener('input', function() {
+                            const val = this.value;
+                            const errorElem = document.getElementById('aadhaar_error');
+                            // Aadhaar is 12 digits exactly
+                            if (!/^\d{12}$/.test(val)) {
+                                errorElem.style.display = 'block';
+                                this.setCustomValidity('Invalid Aadhaar number');
+                            } else {
+                                errorElem.style.display = 'none';
+                                this.setCustomValidity('');
+                            }
+                        });
+
+
+                        // PAN Validation: 5 uppercase letters, 4 digits, 1 uppercase letter (e.g., ABCDE1234F)
+                        document.getElementById('pan_number').addEventListener('input', function () {
+                            const val = this.value.toUpperCase(); // Ensure input is uppercase
+                            const errorElem = document.getElementById('pan_error');
+                            this.value = val; // Force uppercase input
+                            if (!/^[A-Z]{5}[0-9]{4}[A-Z]$/.test(val)) {
+                                errorElem.style.display = 'block';
+                                this.setCustomValidity('Invalid PAN format');
+                            } else {
+                                errorElem.style.display = 'none';
+                                this.setCustomValidity('');
+                            }
+                        });
+
+                        // Email Validation: Must have at least one uppercase and one special character
+                        document.getElementById('email').addEventListener('input', function () {
+                            const val = this.value;
+                            const errorElem = document.getElementById('email_error');
+                            const hasUppercase = /[A-Z]/.test(val);
+                            const hasSpecialChar = /[!@#$%^&amp;*(),.?":{}|&lt;>]/.test(val);
+                            if (!hasUppercase || !hasSpecialChar) {
+                                errorElem.style.display = 'block';
+                                this.setCustomValidity('Invalid Email format');
+                            } else {
+                                errorElem.style.display = 'none';
+                                this.setCustomValidity('');
+                            }
+                        });
+                    </script>
+
+
+                </form>
+            </div>
+        </t>
+    </template>
+
+
+    <template id="kyc_thank_you" name="Bank Application Form">
+        <t t-call="website.layout">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/bank-application-form"><i class="fa fa-home"/></a></li>
+                </ol>
+            </nav>
+            <div class="container mt-5 mb-5 text-center">
+                <h2 style="background-color:green;color:white;">Thank You for Submitting Your Application!</h2>
+                <p style="color:blue;">We will verify your details and contact you shortly.</p>
+            </div>
+        </t>
+    
+    </template>
+</odoo>

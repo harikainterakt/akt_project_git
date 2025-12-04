@@ -1,0 +1,256 @@
+<odoo>
+
+    <template id="report_sale_new_template" t-name="AKT_custom_pages.report_sale_new_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <u><h1 style="text-align:center;
+                                    color:rgb(21, 98, 142);
+                    ">Proposal
+                    </h1> </u><br/><br/>
+                    <div class="page">
+                        <div>
+                            <!-- company Description  -->
+                            <div>
+                                <h4 style="color:rgb(21, 98, 142); margin-bottom: 10px;"> About <t t-esc="doc.company_id.name" /></h4> <br/>
+                                <p>
+                                    <t t-esc="doc.company_id.description" />
+                                </p>
+                            </div>
+                            
+                            <!-- Product Descriotion -->
+                            <t t-if="not (env.context.get('proforma', False) or is_pro_forma)">
+                                <!-- This block only shows the product description if it exists -->
+                                <t t-foreach="doc.order_line" t-as="line">
+                                    <div t-if="line.product_template_id.description" class="mb-2">
+                                        <h2 style="font-size:18px; color:rgb(42, 148, 209); margin-top: 20px;">
+                                            About <t t-esc="line.product_id.display_name"/>:
+                                        </h2><br/>
+                                        <h6><span t-raw="line.product_template_id.description"/></h6>
+                                    </div>
+                                </t>
+                            </t>
+                            <div>
+                                <div style="margin-top: 40px;">	
+                                    <div t-if="doc.client_order_ref" class="col-auto mw-100 mb-2" name="informations_reference">
+                                        <strong>Your Reference:</strong>
+                                        <p class="m-0" t-field="doc.client_order_ref"/>
+                                    </div>
+                                    <div t-if="doc.date_order" class="col-auto mw-100 mb-2"  name="informations_date" style="display: inline-block; margin-right: 10px;">
+                                        <strong t-if="doc.state in ['draft', 'sent']">Quotation Date:</strong>
+                                        <strong t-else="">Order Date:</strong>
+                                        <p class="m-0" t-field="doc.date_order" t-options='{"widget": "date"}'/>
+                                    </div>
+                                    <div t-if="doc.validity_date and doc.state in ['draft', 'sent']" class="col-auto mw-100 mb-2" name="expiration_date" style="margin-right: 10px;">
+                                        <strong>Expiration:</strong>
+                                        <p class="m-0" t-field="doc.validity_date"/>
+                                    </div>
+
+                                    <!--Adding sales person email id, phone number and designation -->
+
+                                    <div t-if="doc.user_id.name" class="col-auto mw-100 mb-2" style=" display: inline-block; margin-left: 10px;">
+                                        <strong>Salesperson:</strong>
+                                        <p class="m-0" t-field="doc.user_id"/>
+                                    </div>
+                                    <div class="col-auto mw-100 mb-2" style=" display: inline-block; margin-left: 10px;">
+                                        <strong>Email Id:</strong>
+                                        <p class="m-0" t-esc="doc.salesperson_email or 'N/A'"/>
+                                    </div>
+                                    <div class="col-auto mw-100 mb-2" style=" display: inline-block; margin-left: 10px;">
+                                        <strong>Phone Number:</strong>
+                                        <p class="m-0" t-esc="doc.salesperson_phone or 'N/A'"/>
+                                    </div>
+                                    <div class="col-auto mw-100 mb-2" style=" display: inline-block; margin-left: 10px;">
+                                        <strong>Designation:</strong>
+                                        <p class="m-0" t-esc="doc.salesperson_designation or 'N/A'"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <br/>
+                        <h4 style= "color:rgb(42, 148, 209);" >Pricing for License</h4> <br/>
+                        <div>
+                            <!-- Is there a discount on at least one line? -->
+                            <t t-set="lines_to_report" t-value="doc._get_order_lines_to_report()"/>
+                            <t t-set="display_discount" t-value="any(l.discount for l in lines_to_report)"/>
+
+                            <table class="table table-sm o_main_table table-borderless mt-4">
+                                <!-- In case we want to repeat the header, remove "display: table-row-group" -->
+                                <thead style="display: table-row-group">
+                                    <tr>
+                                        <th name="th_serial_no" class="text-start"><span>Item</span></th>
+	                                    <th name="th_product_code" class="text-start"><span>Product Code</span></th>
+                                        <th name="th_description" class="text-start">Description</th>
+                                        <th name="th_duration" class="text-start"><span>Duration</span></th>
+                                        <th name="th_license_number" class="text-start"><span>License number</span></th>
+                                        <th name="th_license_start_date" class="text-start"><span>License Start date</span></th>
+                                        <th name="th_license_expiration_date" class="text-start"><span>License Expiration Date</span></th>
+                                        <th name="th_quantity" class="text-end">No.of.Licenses</th>
+                                        <th name="th_priceunit" t-attf-class="text-end {{ 'd-none d-md-table-cell' if report_type == 'html' else '' }}">
+                                            <span>Unit Price (<t t-esc="doc.currency_id.symbol"/>)</span>
+                                        </th>                                       
+                                        <th name="th_subtotal_without_discount" class="text-start"><span>Subtotal w/o <br/>Discount</span></th>
+                                        <th name="th_discount" t-if="display_discount" class="text-end">
+                                            <span>Disc.%</span>
+                                        </th>
+                                        <th name="th_taxes" class="text-end">Taxes</th>
+                                        <th name="th_subtotal" class="text-end">
+                                            <span groups="account.group_show_line_subtotals_tax_excluded">Amount</span>
+                                            <span groups="account.group_show_line_subtotals_tax_included">Total Price</span>
+                                        </th>
+                                    </tr>
+                                </thead>
+
+                                <t t-set="serial_no" t-value="1"/>
+                                <tbody class="sale_tbody">
+
+                                    <t t-set="current_subtotal" t-value="0"/>
+
+                                    <t t-foreach="lines_to_report" t-as="line">
+
+                                        <t t-set="current_subtotal" t-value="current_subtotal + line.price_subtotal" groups="account.group_show_line_subtotals_tax_excluded"/>
+                                        <t t-set="current_subtotal" t-value="current_subtotal + line.price_total" groups="account.group_show_line_subtotals_tax_included"/>
+
+                                        <tr t-att-class="'bg-200 fw-bold o_line_section' if line.display_type == 'line_section' else 'fst-italic o_line_note' if line.display_type == 'line_note' else ''">
+                                            <t t-if="not line.display_type">
+
+                                                <td name="td_serial_no" class="text-start">
+                                                    <span t-esc="serial_no"/>
+                                                </td>
+                                                <!-- Product Code column -->
+                                                <td name="td_product_code" class="text-start">
+                                                    <span t-field="line.product_id.default_code"/>
+                                                </td>
+
+                                                <!-- Increment Serial No after displaying it in each row -->
+                                                <t t-set="serial_no" t-value="serial_no + 1"/>  
+
+
+                                                <td name="td_name"><span t-field="line.name"/></td>
+
+                                                <!-- Add license -->
+                                                <td name="td_duration" class="text-start">
+                                                    <span t-field="line.duration"/>
+                                                </td>
+                                                <td name="td_license_number" class="text-start">
+                                                    <span t-field="line.license_number"/>
+                                                </td>
+                                                <td name="th_license_start_date" class="text-start">
+                                                    <span t-field="line.license_start_date"/>
+                                                </td>
+                                                <td name="th_license_expiration_date" class="text-start">
+                                                    <span t-field="line.license_expiration_date"/>
+                                                </td>
+
+                                                <td name="td_quantity" class="text-end">
+                                                    <span t-field="line.product_uom_qty"/>
+                                                    <span t-field="line.product_uom"/>
+                                                </td>
+                                                <td name="td_priceunit" class="text-end">
+                                                    <span t-field="line.price_unit"/>
+                                                </td>
+                                                <!-- Adding sub toltal -->
+                                                <td name="td_subtotal_without_discount" class="text-start">
+                                                    <span t-field="line.subtotal_without_discount"/>
+                                                </td>
+                                                <td t-if="display_discount" class="text-end">
+                                                    <span t-field="line.discount"/>
+                                                </td>
+                                                <t t-set="taxes" t-value="', '.join([(tax.description or tax.name) for tax in line.tax_id])"/>
+                                                <td name="td_taxes" t-attf-class="text-end {{ 'text-nowrap' if len(taxes) &lt; 10 else '' }}">
+                                                    <span t-out="taxes">Tax 15%</span>
+                                                </td>
+                                                <td t-if="not line.is_downpayment" name="td_subtotal" class="text-end o_price_total">
+                                                    <span t-field="line.price_subtotal" groups="account.group_show_line_subtotals_tax_excluded"/>
+                                                    <span t-field="line.price_total" groups="account.group_show_line_subtotals_tax_included"/>
+                                                </td>
+                                            </t>
+                                            <t t-elif="line.display_type == 'line_section'">
+                                                <td name="td_section_line" colspan="99">
+                                                    <span t-field="line.name"/>
+                                                </td>
+                                                <t t-set="current_section" t-value="line"/>
+                                                <t t-set="current_subtotal" t-value="0"/>
+                                            </t>
+                                            <t t-elif="line.display_type == 'line_note'">
+                                                <td name="td_note_line" colspan="99">
+                                                    <span t-field="line.name"/>
+                                                </td>
+                                            </t>
+                                        </tr>
+
+                                        <t t-if="current_section and (line_last or lines_to_report[line_index+1].display_type == 'line_section') and not line.is_downpayment">
+                                            <tr class="is-subtotal text-end">
+                                                <td name="td_section_subtotal" colspan="99">
+                                                    <strong class="mr16">Subtotal</strong>
+                                                    <span
+                                                        t-out="current_subtotal"
+                                                        t-options='{"widget": "monetary", "display_currency": doc.pricelist_id.currency_id}'
+                                                    />
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </t>
+                                </tbody>
+                            </table>
+
+                            <div class="clearfix" name="so_total_summary">
+                                <div id="total" class="row" name="total">
+                                    <div t-attf-class="#{'col-6' if report_type != 'html' else 'col-sm-7 col-md-6'} ms-auto">
+                                        <table class="table table-sm table-borderless">
+                                            <!-- Tax totals -->
+                                            <t t-set="tax_totals" t-value="doc.tax_totals"/>
+                                            <t t-call="account.document_tax_totals"/>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div t-if="doc.signature" class="mt-4 ml64 mr4" name="signature">
+                                <div class="offset-8">
+                                    <strong>Signature</strong>
+                                </div>
+                                <div class="offset-8">
+                                    <img t-att-src="image_data_uri(doc.signature)" style="max-height: 4cm; max-width: 8cm;"/>
+                                </div>
+                                <div class="offset-8 text-center">
+                                    <p t-field="doc.signed_by"/>
+                                </div>
+                            </div>
+
+                            <div>
+                                <!-- Contact Information -->
+                                <b> Prepared for:</b><br/><br/>
+                                Contatc Person: <span t-esc="doc.contact_name"/><br/>
+                                Phone: <span t-field="doc.partner_id.phone"/><br/>
+                                Mobile: <span t-field="doc.partner_id.mobile"/><br/>
+                                Email: <span t-field="doc.partner_id.email"/>
+
+                                <p t-if="not is_html_empty(doc.payment_term_id.note)">
+                                    <span t-field="doc.payment_term_id.note"/>
+                                </p>
+                                <p t-field="doc.note" name="order_note"/>
+                                <p t-if="doc.fiscal_position_id and not is_html_empty(doc.fiscal_position_id.sudo().note)"
+                                    id="fiscal_position_remark">
+                                    <strong>Fiscal Position Remark:</strong>
+                                    <span t-field="doc.fiscal_position_id.sudo().note"/>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="report_custom_sale_template" model="ir.actions.report">
+        <field name="name">Propsal</field>
+        <field name="model">sale.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">AKT_custom_pages.report_sale_new_template</field>
+        <field name="report_file">AKT_custom_pages.report_sale_new_template</field>
+        <field name="print_report_name">'AKT Proposal for %s'% (object.partner_id.name or 'Customer')</field>
+        <field name="binding_model_id" ref="sale.model_sale_order"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

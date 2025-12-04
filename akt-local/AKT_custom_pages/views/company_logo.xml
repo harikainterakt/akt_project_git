@@ -1,0 +1,55 @@
+<odoo>
+    <template id="custom_header_footer" inherit_id="web.external_layout_boxed">
+        <xpath expr="//div[contains(@class, 'header')]//img[contains(@t-att-src, 'company.logo')]" position="replace">
+            <t t-if="not request or not request.params.get('menu_id')">
+                <img t-att-src="'/AKT_custom_pages/static/src/img/AKT_report_logo.png'" alt="Custom Report Logo" />
+            </t>
+            <t t-else="">
+                <img t-att-src="company.logo" alt="Company Logo" />
+            </t>
+        </xpath>
+    </template>
+
+
+
+    <!-- Company logo replacing in the report should be there  -->
+    <!-- <template id="custom_header_footer" inherit_id="web.external_layout_boxed">
+        <xpath expr="//img[contains(@t-att-src, 'company.logo')]" position="replace">
+            <img t-att-src="'/AKT_custom_pages/static/src/img/AKT_report_logo.png'" alt="Custom Report Logo" />
+        </xpath>
+    </template> -->
+    
+    <template id="custom_login_page" inherit_id="web.login_layout" name="Custom Login Page">
+        <xpath expr="//div[@class='card-body']//div[1]" position="replace">
+            <div t-attf-class="text-center pb-3 border-bottom {{'mb-3' if form_small else 'mb-4'}}">
+                <t t-if="company and company.login_logo">
+                    <img t-att-src="'data:image/png;base64,' + company.login_logo" 
+                        style="max-height:120px; max-width: 100%; width:auto" 
+                        alt="Login Logo" />
+                </t>
+                <t t-else="">
+                    <img src="/AKT_custom_pages/static/src/img/AKT_user_login_logo.png" 
+                        style="max-height:120px; max-width: 100%; width:auto" 
+                        alt="Default Logo" />
+                </t>
+            </div>
+        </xpath>
+    </template>
+
+
+
+
+
+    <!-- <template id="login_page_layout" inherit_id="web.login_layout" name="Login Page Layout">
+        <xpath expr="//div[@class='card-body']//div[1]" position="replace">
+            <div t-attf-class="text-center pb-3 border-bottom {{'mb-3' if form_small else 'mb-4'}}">
+                <t t-if="company and company.image_1920">
+                    <img t-att-src="'data:image/png;base64,' + company.image_1920.decode('utf-8')" 
+                         style="max-height:120px; max-width: 100%; width:auto" 
+                         alt="Custom Logo" />
+                </t>
+            </div>
+        </xpath>
+    </template> -->
+
+</odoo>

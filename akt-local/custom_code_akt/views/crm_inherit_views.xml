@@ -1,0 +1,248 @@
+<odoo>
+    <data>
+        <!-- Inherit the existing partner form view to add our new field -->
+        <record id="inherited_view_crm_lead_form" model="ir.ui.view">
+            <field name="name">inherited.res.partner.form</field>
+            <field name="model">crm.lead</field>
+            <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+            <field name="arch" type="xml">
+
+                <!-- **************LOST Button Remove **************** -->
+
+                    <xpath expr="//button[@name='%(crm.crm_lead_lost_action)d']" position="attributes">
+                        <attribute name="attrs">{'invisible': True}</attribute>
+                    </xpath>
+
+                <!-- ************** License_expiration_date in tree view ************************************ -->
+
+                <xpath expr="//sheet" position="inside">
+                    <group string="License Details">
+                        <field name="license_expiration_date"/>
+                        <field name="license_expiration_days"/>
+                        <field name="license_start_date"/>
+                        <field name="license_start_days"/>
+                    </group>
+                </xpath>
+
+<!-- ************************************************************************************************************************** -->
+
+<!-- *************************************** linked from contacts page ************************************************** -->
+               
+        <!--**** linked from contacts page ******** -->
+                <xpath expr="//field[@name='website']" position="after">
+                    <field name="linkedin_url_lead_page" widget="url" string="LinkedIn URL"/>
+                </xpath>
+
+<!-- ************************************************************************************************************************** -->
+
+
+                <!-- Adding Personal Email  -->
+                <xpath expr="//form/sheet/group/group/field[@name='email_cc']" position="before">
+                    <field name="personal" placeholder="Personal Email"/>
+                </xpath>
+
+                <!-- Adding Reports to -->
+                <xpath expr="//form/sheet/group/group/field[@name='function']" position="after">
+                    <field name="department_selection" placeholder="Department" />
+                    <!-- <field name="reports_to" placeholder="Reports To"/>  -->
+                    <field name="email_opt_out"/>
+                </xpath>
+                
+                <!-- (harika) Adding the industry,linkedin type in the CRM pipeline opprotunity form -->
+                <xpath expr="//page[@name='lead']/group/group/field[@name='partner_name']" position="after">
+                    <field name="industry" placeholder="Industry"/>
+                    <field name="linkedin_url_lead_page" widget="url" string="LinkedIn URL"/>
+                </xpath>
+
+                <!-- Adding the industry type in the CRM lead form -->
+                <xpath expr="//form/sheet/group/group/field[@name='priority']" position="before">
+                    <field name="industry" placeholder="Industry"/>
+                </xpath>
+
+                <!-- Insert the Sales License tab after the Internal Notes tab -->
+                <xpath expr="//page[@name='extra']" position="after">
+                    <page name="sales_license_page" string="Sales License">
+                        <section>
+                            <div class="o_row mb-5">
+                                <!-- Add the heading for the tree -->
+                                <h4>Old Records</h4>
+                            </div>
+                            <field name="licence_tree_line_ids" >
+                                <tree editable="bottom" class= "custom_sale_purchase_license_tree">
+                                    <field name="license_number" string="License No" options="{'column_width': '120px'}"  />
+                                    <field name="license_start_date" string="License Start Date" options="{'column_width': '150px'}" />
+                                    <field name="license_expiration_date" string="License Expiration Date" options="{'column_width': '150px'}" />
+                                    <field name="duration" string="License Duration (Years)" options="{'column_width': '150px'}" />
+                                    <field name="product_id" string="Product" options="{'column_width': '200px'}" />
+                                    <field name="no_of_licenses" string="No. of Licenses" options="{'column_width': '150px'}" />
+
+                                    <!-- New attachment field with widget -->
+                                    <field name="attachment_ids" widget="many2many_attachment_preview" string="Attachments" options="{'column_width': '150px'}"/>                                
+                                </tree>
+                            </field>
+                        </section>
+                        <section>
+                            <div class="o_row mb-5 mt-5">
+                                <!-- Add the heading for the tree -->
+                                <h4>New Records</h4>
+                            </div>
+                            <field name="sale_order_line_ids" widget="one2many_list" >
+                                <tree class="custom_sale_purchase_license_tree">
+                                    <field name="order_id" string="Order Number"/>
+                                    <field name="license_number" options="{'column_width': '150px'}" />
+                                    <field name="license_start_date" options="{'column_width': '150px'}" />
+                                    <field name="license_expiration_date" options="{'column_width': '150px'}" />
+                                    <field name="duration" options="{'column_width': '150px'}" />
+                                    <field name="product_id" options="{'column_width': '200px'}" />
+                                    <field name="product_uom_qty" options="{'column_width': '200px'}" />
+                                    <!-- <field name="no_of_licenses" options="{'column_width': '150px'}" /> -->
+                                    <field name="state"/>
+                                    <field name="is_renewal"/>
+                                </tree>
+                            </field>
+                        </section>
+                    </page>
+                </xpath>
+
+                <!--Insert the Purchase License tab-->
+                <xpath expr="//page[@name='sales_license_page']" position="after">
+                    <page name="purchase_license_page" string="Purchase License">
+                        <field name="purchase_order_line_ids" widget="one2many_list" context="{'show_order': 1}">
+                            <tree class="custom_sale_purchase_license_tree">
+                                <field name="order_id" string="Order Number"/>
+                                <field name="license_number"/>
+                                <field name="license_start_date"/>
+                                <field name="license_expiration_date"/>
+                                <field name="duration"/>
+                                <field name="product_id"/>
+                                <field name="product_uom_qty"/>
+                                <!-- <field name="no_of_licenses"/> -->
+                            </tree>
+                        </field>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+
+<!-- ********************************(harika) ir.cron for automatic renewal opportunity ********************************** -->
+        <record id="ir_cron_check_expired_licenses" model="ir.cron">
+            <field name="name">Check Expired Licenses</field>
+            <field name="model_id" ref="crm.model_crm_lead"/>
+            <field name="state">code</field>
+            <field name="code">model._check_and_create_renewal_opportunities()</field>
+            <field name="active">True</field>
+            <field name="interval_number">1</field> <!-- Run every 10 minutes -->
+            <field name="interval_type">minutes</field>
+            <field name="numbercall">-1</field>
+        </record>
+
+<!-- *************************(harika) licenece_expiration_tree view************************ -->
+
+
+        <!-- ***********************************(harika) licenece_expiration_tree view************************ -->
+        <record id="crm_lead_list_view_inherit" model="ir.ui.view">
+            <field name="name">crm.lead.list.inherit</field>
+            <field name="model">crm.lead</field>
+            <field name="inherit_id" ref="crm.crm_case_tree_view_oppor"/>
+            <field name="arch" type="xml">
+                <xpath expr="//tree" position="inside">
+                    <field name="license_start_date" string="License Start Date"/>
+                    <field name="license_start_days_display" string="Days Since Start"/>
+                    <field name="license_expiration_date" string="License Expiration Date"/>
+                    <field name="license_expiration_days_display" string="Days to Expiration"/>
+                </xpath>
+                <xpath expr="//field[@name='partner_id']" position="after">
+                    <field name="name" readonly="1" string="Lead Name"/>
+                </xpath>
+            </field>
+        </record>
+
+<!-- **********************schedule action for updating license Start dates for old records *********************************** -->
+        <record id="ir_cron_update_license_start_date" model="ir.cron">
+            <field name="name">Update License Start Date</field>
+            <field name="model_id" ref="crm.model_crm_lead"/>
+            <field name="state">code</field>
+            <field name="code">model.search([])._compute_license_start_date()</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="active">True</field>
+        </record>
+<!-- **********************schedule action for updating license expiration dates for old records ******************************** -->
+        <record id="ir_cron_update_license_expiration_date" model="ir.cron">
+            <field name="name">Update License Expiration Date</field>
+            <field name="model_id" ref="crm.model_crm_lead"/>
+            <field name="state">code</field>
+            <field name="code">model.search([])._compute_license_expiration_date()</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="active">True</field>
+        </record>
+
+
+
+
+
+
+<!-- ********* given restriction to user to not create contact directly in CRM and Lead page Form,kanban in lead page*** -->
+        
+        <record id="crm_lead_create_edit_restriction_view_inherit" model="ir.ui.view">
+            <field name="name">crm.lead.form.inherit</field>
+            <field name="model">crm.lead</field>
+            <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+            <field name="arch" type="xml">
+                <!-- <xpath expr="//field[@name='partner_id']" position="attributes">
+                    <attribute name="options" >{'no_create':True,'no_create_edit':True}</attribute>
+                </xpath> -->
+                <xpath expr="//group[@name='lead_partner']/field[@name='partner_id']" position="attributes">
+                    <attribute name="options">{'no_create': True, 'no_quick_create': True, 'no_open': True}</attribute>
+                </xpath>
+
+                <!-- Modify partner_id inside opportunity_partner group -->
+                <xpath expr="//group[@name='opportunity_partner']/field[@name='partner_id']" position="attributes">
+                    <attribute name="options">{'no_create': True, 'no_quick_create': True, 'no_open': True}</attribute>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="inherit_crm_case_kanban_view_leads" model="ir.ui.view">
+            <field name="name">crm.lead.kanban.lead.inherit</field>
+            <field name="model">crm.lead</field>
+            <field name="inherit_id" ref="crm.crm_case_kanban_view_leads"/>
+            <field name="arch" type="xml">
+                <xpath expr="//kanban/field[@name='partner_id']" position="attributes">
+                    <attribute name="options">{'no_create': True, 'no_quick_create': True}</attribute>
+                </xpath>
+            </field>
+        </record>
+
+<!-- ********* given restriction to user to not create contact directly in CRM opportunity page in crm page*** -->
+
+        <record id="inherit_quick_create_opportunity_form_to_restrict_create_edit" model="ir.ui.view">
+            <field name="name">crm.lead.form.quick_create.inherit</field>
+            <field name="model">crm.lead</field>
+            <field name="inherit_id" ref="crm.quick_create_opportunity_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//form/group/field[@name='partner_id']" position="attributes">
+                    <attribute name="options">{'no_create': True, 'no_quick_create': True}</attribute>
+                </xpath>
+            </field>
+        </record>
+
+<!-- *************** added mobile as column in tree view in lead page *********************************** -->
+
+        <record id="crm_case_tree_view_leads_mobile_add_inherit" model="ir.ui.view">
+                <field name="name">crm.lead.tree.view.inherit</field>
+                <field name="model">crm.lead</field>
+                <field name="inherit_id" ref="crm.crm_case_tree_view_leads"/>
+                <field name="arch" type="xml">
+                    <!-- Locate the phone column and insert mobile after it -->
+                    <xpath expr="//tree/field[@name='phone']" position="after">
+                        <field name="mobile"/>
+                    </xpath>
+                </field>
+        </record>
+
+    </data>
+</odoo>
